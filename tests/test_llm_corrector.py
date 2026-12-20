@@ -6,6 +6,7 @@ from types import SimpleNamespace
 import pytest
 
 from qsqa.llm_corrector import LLMConfig, LLMCorrector, LLMError, extract_json
+from qsqa.models import Issue
 from qsqa.normalize import tokenize
 from qsqa.pipeline import analyze, merge
 
@@ -113,6 +114,29 @@ def test_hybrid_merge_keeps_confident_baseline(lexicon):
     assert [i.suggestion for i in result.issues] == ["Біздің", "қол"]
     assert "rule-based checker flagged" in client.requests[0]["messages"][1]["content"]
     assert merge(base, []) == base
+
+
+def test_hybrid_merge_prefers_llm_when_both_find_same_error():
+    baseline = Issue(
+        token_index=0,
+        start=0,
+        end=4,
+        original="кол",
+        suggestion="қол",
+        source="baseline",
+        confidence=1.0,
+    )
+    llm = Issue(
+        token_index=0,
+        start=0,
+        end=4,
+        original="кол",
+        suggestion="қол",
+        source="llm",
+        confidence=0.5,
+    )
+
+    assert merge([baseline], [llm]) == [llm]
 
 
 def test_extract_json_handles_extra_text():
