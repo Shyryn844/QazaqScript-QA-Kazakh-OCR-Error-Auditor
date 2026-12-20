@@ -13,6 +13,12 @@ def test_latin_letters_inside_cyrillic_word(lexicon):
     assert "елде" not in issues
 
 
+def test_latin_a_inside_kazakh_word_is_detected(lexicon):
+    issues = by_original(detect("қaзақ", lexicon))
+    assert issues["қaзақ"].suggestion == "қазақ"
+    assert issues["қaзақ"].rule == "mixed_script"
+
+
 def test_lost_kazakh_letters_are_restored(lexicon):
     issues = by_original(detect("Казакстан осы онірдегі бейбітшілікті колдайды.", lexicon))
     assert issues["Казакстан"].suggestion == "Қазақстан"  # two letters restored, case kept
