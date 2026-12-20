@@ -32,6 +32,12 @@ _What I built, what I learned, what I would improve._
 
 ### Member C — UI + export + docs
 
+**What went well.** The review flow is simple: paste or upload text (or "Load sample"), press Analyze, and every likely error is highlighted in the text with its suggestion, confidence and reason. For each issue the user chooses Accept / Reject / Edit, and the corrected text updates at once. Bulk buttons ("Accept all", "Accept all with confidence >= 0.9", "Reset") save time on long texts. Export gives .txt, JSON and CSV, so the decisions can be checked later.
+
+**What was hard.** Streamlit re-runs the whole script on every click, so decisions had to be kept in `st.session_state`. The bulk buttons first did not change the radio buttons, because the radios kept their old value; we had to update the widget state too. Another risk was text offsets: when a fix changes the word length, later positions move, so `apply_decisions()` applies changes from the end of the text.
+
+**What I would improve.** Keyboard shortcuts for fast review, showing the LLM's explanation next to each issue, and saving a review session to continue later.
+
 ## Detector error analysis (Asylzhan, Member A)
 
 Examples from `eval/results/test_baseline.json` (test split) where the rule-based detector was wrong.
