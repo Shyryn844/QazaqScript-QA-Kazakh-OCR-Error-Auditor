@@ -175,3 +175,8 @@ Details in `eval/data/SOURCES.md`.
   broken punctuation, which this tool does not fix.
 - The lexicon is small (7.3k word forms), so rare correct words cannot be confirmed.
 - Free LLM models change over time; fix the model id before reporting numbers.
+
+## Demo video
+
+A 3–5 minute demo (sample text → Analyze → Accept / Reject / Edit → Export → evaluation table):
+https://drive.google.com/drive/folders/1MoMu5MRV8L41UgJDv0mFE5Hu-cYwLcli
