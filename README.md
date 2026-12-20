@@ -98,8 +98,20 @@ clean sentences. Results are saved to `eval/results/`.
 | System | Precision | Recall | F1 | Correction acc. | Errors fixed | Exact match | Over-correction |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | baseline | 1.000 | 0.938 | 0.968 | 0.986 | 0.924 | 0.893 | 0.000 |
-| llm | _run it_ | | | | | | |
-| hybrid | _run it_ | | | | | | |
+| llm | not run on all 150 (free API limit), see the 5-sentence table below | | | | | | |
+| hybrid | not run on all 150 (free API limit), see the 5-sentence table below | | | | | | |
+
+### Quick run (test split, first 5 sentences only, `--limit 5`)
+
+Model: `openrouter/free` (OpenRouter picks a free model itself, so the exact model can change between runs). `QSQA_LLM_USE_TOOLS=0`.
+
+| System | Precision | Recall | F1 | Correction acc. | Errors fixed | Exact match | Over-correction |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.000 |
+| llm | 1.000 | 0.571 | 0.727 | 1.000 | 0.571 | 0.800 | 0.000 |
+| hybrid | 1.000 | 0.714 | 0.833 | 1.000 | 0.714 | 0.800 | 0.000 |
+
+5 sentences are too few to draw strong conclusions. On these 5 the rules already find every error, so the LLM adds nothing here and misses some errors. Hybrid is better than LLM alone.
 
 Baseline recall by error type: homoglyph 1.00, digit 1.00, **Kazakh letter 0.83**. The rules
 miss Kazakh-letter errors when the correct word is not in our 7.3k-word lexicon, or when the

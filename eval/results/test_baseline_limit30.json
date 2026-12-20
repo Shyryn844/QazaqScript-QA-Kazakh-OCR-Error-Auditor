@@ -1,0 +1,820 @@
+{
+  "system": "baseline",
+  "metrics": {
+    "detection_precision": 1.0,
+    "detection_recall": 0.9556,
+    "detection_f1": 0.9773,
+    "correction_accuracy": 1.0,
+    "end_to_end_fix_rate": 0.9556,
+    "sentence_exact_match": 0.9333,
+    "over_correction_rate": 0.0,
+    "tp": 43,
+    "fp": 0,
+    "fn": 2,
+    "sentences": 30,
+    "recall_by_type": {
+      "digit": 1.0,
+      "homoglyph": 1.0,
+      "kazakh_letter": 0.8182
+    },
+    "fix_rate_by_type": {
+      "digit": 1.0,
+      "homoglyph": 1.0,
+      "kazakh_letter": 0.8182
+    }
+  },
+  "seconds": 0.0,
+  "examples": [
+    {
+      "id": "s050",
+      "noisy": "Менiңше oның көзін жою керeк.",
+      "clean": "Меніңше оның көзін жою керек.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Менiңше",
+          "suggestion": "Меніңше",
+          "source": "baseline"
+        },
+        {
+          "index": 1,
+          "original": "oның",
+          "suggestion": "оның",
+          "source": "baseline"
+        },
+        {
+          "index": 4,
+          "original": "керeк",
+          "suggestion": "керек",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Менiңше",
+          "right": "Меніңше",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 1,
+          "wrong": "oның",
+          "right": "оның",
+          "type": "homoglyph"
+        },
+        {
+          "index": 4,
+          "wrong": "керeк",
+          "right": "керек",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s051",
+      "noisy": "Соғыстaн кейін Иран үкіметі Батыс елдерімен тығыз байланыс орнатты.",
+      "clean": "Соғыстан кейін Иран үкіметі Батыс елдерімен тығыз байланыс орнатты.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Соғыстaн",
+          "suggestion": "Соғыстан",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Соғыстaн",
+          "right": "Соғыстан",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s052",
+      "noisy": "Сол кезегінде Иран басшылары да (1993 ж. А. Хашеми Рaфсанджани, 1998 ж. М. Хатами) Қазақстанда болды.",
+      "clean": "Сол кезегінде Иран басшылары да (1993 ж. А. Хашеми Рафсанджани, 1998 ж. М. Хатами) Қазақстанда болды.",
+      "predicted": [
+        {
+          "index": 9,
+          "original": "Рaфсанджани",
+          "suggestion": "Рафсанджани",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 9,
+          "wrong": "Рaфсанджани",
+          "right": "Рафсанджани",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s053",
+      "noisy": "Есірткі бизнесі де Орталық Aзия аймағы үшін кауіп болып отыр.",
+      "clean": "Есірткі бизнесі де Орталық Азия аймағы үшін қауіп болып отыр.",
+      "predicted": [
+        {
+          "index": 4,
+          "original": "Aзия",
+          "suggestion": "Азия",
+          "source": "baseline"
+        },
+        {
+          "index": 7,
+          "original": "кауіп",
+          "suggestion": "қауіп",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 4,
+          "wrong": "Aзия",
+          "right": "Азия",
+          "type": "homoglyph"
+        },
+        {
+          "index": 7,
+          "wrong": "кауіп",
+          "right": "қауіп",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s054",
+      "noisy": "Басқа бір дүниеге кіргендей болады...",
+      "clean": "Басқа бір дүниеге кіргендей болады...",
+      "predicted": [],
+      "gold": []
+    },
+    {
+      "id": "s055",
+      "noisy": "Жас тобы узак болып келеді.",
+      "clean": "Жас тобы ұзақ болып келеді.",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "узак",
+          "suggestion": "ұзақ",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "узак",
+          "right": "ұзақ",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s056",
+      "noisy": "Бразилия қабылдаушы ел ретінде автоматты түрде чемпионат қатысушысы болды.",
+      "clean": "Бразилия қабылдаушы ел ретінде автоматты түрде чемпионат қатысушысы болды.",
+      "predicted": [],
+      "gold": []
+    },
+    {
+      "id": "s057",
+      "noisy": "Қазақтың сондай телмiрген әдеті құрысын!",
+      "clean": "Қазақтың сондай телмірген әдеті құрысын!",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "телмiрген",
+          "suggestion": "телмірген",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "телмiрген",
+          "right": "телмірген",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s058",
+      "noisy": "Қиюласып қосылған екі жанның арасына жат бір үшінші жан түскен соң, екеуінің де жалынды, екпінді махаббаты 6үлінер, бәсеңдер, суынар деп қоркушы еді Шолпан.",
+      "clean": "Қиюласып қосылған екі жанның арасына жат бір үшінші жан түскен соң, екеуінің де жалынды, екпінді махаббаты бүлінер, бәсеңдер, суынар деп қорқушы еді Шолпан.",
+      "predicted": [
+        {
+          "index": 16,
+          "original": "6үлінер",
+          "suggestion": "бүлінер",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 16,
+          "wrong": "6үлінер",
+          "right": "бүлінер",
+          "type": "digit"
+        },
+        {
+          "index": 20,
+          "wrong": "қоркушы",
+          "right": "қорқушы",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s059",
+      "noisy": "Oл біздің азамaттарымыз үшін нақты нәтижелер әкелетіні мaңызды.",
+      "clean": "Ол біздің азаматтарымыз үшін нақты нәтижелер әкелетіні маңызды.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Oл",
+          "suggestion": "Ол",
+          "source": "baseline"
+        },
+        {
+          "index": 2,
+          "original": "азамaттарымыз",
+          "suggestion": "азаматтарымыз",
+          "source": "baseline"
+        },
+        {
+          "index": 7,
+          "original": "мaңызды",
+          "suggestion": "маңызды",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Oл",
+          "right": "Ол",
+          "type": "homoglyph"
+        },
+        {
+          "index": 2,
+          "wrong": "азамaттарымыз",
+          "right": "азаматтарымыз",
+          "type": "homoglyph"
+        },
+        {
+          "index": 7,
+          "wrong": "мaңызды",
+          "right": "маңызды",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s060",
+      "noisy": "Қаза берсек, түпкі ойы — 6ір үлкен орын еді.",
+      "clean": "Қаза берсек, түпкі ойы — бір үлкен орын еді.",
+      "predicted": [
+        {
+          "index": 4,
+          "original": "6ір",
+          "suggestion": "бір",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 4,
+          "wrong": "6ір",
+          "right": "бір",
+          "type": "digit"
+        }
+      ]
+    },
+    {
+      "id": "s061",
+      "noisy": "Жыл сайын, ай сайын жаңа ғимараттар іске қосылып жатыр.",
+      "clean": "Жыл сайын, ай сайын жаңа ғимараттар іске қосылып жатыр.",
+      "predicted": [],
+      "gold": []
+    },
+    {
+      "id": "s062",
+      "noisy": "Елге келген соң ауыл-ауылдан мал, киіз, төсек-орын, ыдыс-сайман aлып жүрген ақтардың адамына жолығып, іш пікірім ішімде соларға кісі болдым.",
+      "clean": "Елге келген соң ауыл-ауылдан мал, киіз, төсек-орын, ыдыс-сайман алып жүрген ақтардың адамына жолығып, іш пікірім ішімде соларға кісі болдым.",
+      "predicted": [
+        {
+          "index": 8,
+          "original": "aлып",
+          "suggestion": "алып",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 8,
+          "wrong": "aлып",
+          "right": "алып",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s063",
+      "noisy": "Жорғалықпенен көңілін aлсам екен дегeн надан әке-шешесін, ағайын-жұртын, дінін адамшылығын жаурыннан бір қаққанға сатады.",
+      "clean": "Жорғалықпенен көңілін алсам екен деген надан әке-шешесін, ағайын-жұртын, дінін адамшылығын жаурыннан бір қаққанға сатады.",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "aлсам",
+          "suggestion": "алсам",
+          "source": "baseline"
+        },
+        {
+          "index": 4,
+          "original": "дегeн",
+          "suggestion": "деген",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "aлсам",
+          "right": "алсам",
+          "type": "homoglyph"
+        },
+        {
+          "index": 4,
+          "wrong": "дегeн",
+          "right": "деген",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s064",
+      "noisy": "Сізге тағы да «қош келдіңіз» деймін.",
+      "clean": "Сізге тағы да «қош келдіңіз» деймін.",
+      "predicted": [],
+      "gold": []
+    },
+    {
+      "id": "s065",
+      "noisy": "Aлып келген манагы қолын артып жатқан жирeн орыс екен.",
+      "clean": "Алып келген манағы қолын артып жатқан жирен орыс екен.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Aлып",
+          "suggestion": "Алып",
+          "source": "baseline"
+        },
+        {
+          "index": 2,
+          "original": "манагы",
+          "suggestion": "манағы",
+          "source": "baseline"
+        },
+        {
+          "index": 6,
+          "original": "жирeн",
+          "suggestion": "жирен",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Aлып",
+          "right": "Алып",
+          "type": "homoglyph"
+        },
+        {
+          "index": 2,
+          "wrong": "манагы",
+          "right": "манағы",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 6,
+          "wrong": "жирeн",
+          "right": "жирен",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s066",
+      "noisy": "Kемпірі eкеуінің тұруға әлдері әрең-әрең келедi.",
+      "clean": "Кемпірі екеуінің тұруға әлдері әрең-әрең келеді.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Kемпірі",
+          "suggestion": "Кемпірі",
+          "source": "baseline"
+        },
+        {
+          "index": 1,
+          "original": "eкеуінің",
+          "suggestion": "екеуінің",
+          "source": "baseline"
+        },
+        {
+          "index": 5,
+          "original": "келедi",
+          "suggestion": "келеді",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Kемпірі",
+          "right": "Кемпірі",
+          "type": "homoglyph"
+        },
+        {
+          "index": 1,
+          "wrong": "eкеуінің",
+          "right": "екеуінің",
+          "type": "homoglyph"
+        },
+        {
+          "index": 5,
+          "wrong": "келедi",
+          "right": "келеді",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s067",
+      "noisy": "Иpанның жаңа архитектурaлық мұралары қазіргі cтиль мен ұлттық үлгідегі сәулет өнерін ұштастырған.",
+      "clean": "Иранның жаңа архитектуралық мұралары қазіргі стиль мен ұлттық үлгідегі сәулет өнерін ұштастырған.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Иpанның",
+          "suggestion": "Иранның",
+          "source": "baseline"
+        },
+        {
+          "index": 2,
+          "original": "архитектурaлық",
+          "suggestion": "архитектуралық",
+          "source": "baseline"
+        },
+        {
+          "index": 5,
+          "original": "cтиль",
+          "suggestion": "стиль",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Иpанның",
+          "right": "Иранның",
+          "type": "homoglyph"
+        },
+        {
+          "index": 2,
+          "wrong": "архитектурaлық",
+          "right": "архитектуралық",
+          "type": "homoglyph"
+        },
+        {
+          "index": 5,
+          "wrong": "cтиль",
+          "right": "стиль",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s068",
+      "noisy": "Біз өзіміздің қазақстандық әріптестерімізбен жұмыс атқаруға дaйынбыз.",
+      "clean": "Біз өзіміздің қазақстандық әріптестерімізбен жұмыс атқаруға дайынбыз.",
+      "predicted": [
+        {
+          "index": 6,
+          "original": "дaйынбыз",
+          "suggestion": "дайынбыз",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 6,
+          "wrong": "дaйынбыз",
+          "right": "дайынбыз",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s069",
+      "noisy": "Сондықтан да мұнда бiз бәрін мұқият зерттеп, акылға салып көрyіміз керек.",
+      "clean": "Сондықтан да мұнда біз бәрін мұқият зерттеп, ақылға салып көруіміз керек.",
+      "predicted": [
+        {
+          "index": 3,
+          "original": "бiз",
+          "suggestion": "біз",
+          "source": "baseline"
+        },
+        {
+          "index": 9,
+          "original": "көрyіміз",
+          "suggestion": "көруіміз",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 3,
+          "wrong": "бiз",
+          "right": "біз",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 7,
+          "wrong": "акылға",
+          "right": "ақылға",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 9,
+          "wrong": "көрyіміз",
+          "right": "көруіміз",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s070",
+      "noisy": "Дмитрий Медведевтің Астaнаға сапары 22 мамырға жоспарланып отыр.",
+      "clean": "Дмитрий Медведевтің Астанаға сапары 22 мамырға жоспарланып отыр.",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "Астaнаға",
+          "suggestion": "Астанаға",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "Астaнаға",
+          "right": "Астанаға",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s071",
+      "noisy": "Ол барлық жерді қарап жүр, бірақ Азаматты таба aлмай жатыр.",
+      "clean": "Ол барлық жерді қарап жүр, бірақ Азаматты таба алмай жатыр.",
+      "predicted": [
+        {
+          "index": 8,
+          "original": "aлмай",
+          "suggestion": "алмай",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 8,
+          "wrong": "aлмай",
+          "right": "алмай",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s072",
+      "noisy": "Онан соң білім түгіл өнер керек екен.",
+      "clean": "Онан соң білім түгіл өнер керек екен.",
+      "predicted": [],
+      "gold": []
+    },
+    {
+      "id": "s073",
+      "noisy": "Біз бугін oны өндіріп тe жатырмыз.",
+      "clean": "Біз бүгін оны өндіріп те жатырмыз.",
+      "predicted": [
+        {
+          "index": 1,
+          "original": "бугін",
+          "suggestion": "бүгін",
+          "source": "baseline"
+        },
+        {
+          "index": 2,
+          "original": "oны",
+          "suggestion": "оны",
+          "source": "baseline"
+        },
+        {
+          "index": 4,
+          "original": "тe",
+          "suggestion": "те",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 1,
+          "wrong": "бугін",
+          "right": "бүгін",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 2,
+          "wrong": "oны",
+          "right": "оны",
+          "type": "homoglyph"
+        },
+        {
+          "index": 4,
+          "wrong": "тe",
+          "right": "те",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s074",
+      "noisy": "Адамдар итпен сөйлескенде oдан еш қашан жауап ала алмайды!",
+      "clean": "Адамдар итпен сөйлескенде одан еш қашан жауап ала алмайды!",
+      "predicted": [
+        {
+          "index": 3,
+          "original": "oдан",
+          "suggestion": "одан",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 3,
+          "wrong": "oдан",
+          "right": "одан",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s075",
+      "noisy": "1980 – 1990 ж. болған Иран — Ирак соғысы ел экономикасына өте ауыр (700 млрд. АҚШ долларынан астaм) зардаптар әкелді.",
+      "clean": "1980 – 1990 ж. болған Иран — Ирак соғысы ел экономикасына өте ауыр (700 млрд. АҚШ долларынан астам) зардаптар әкелді.",
+      "predicted": [
+        {
+          "index": 15,
+          "original": "астaм",
+          "suggestion": "астам",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 15,
+          "wrong": "астaм",
+          "right": "астам",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s076",
+      "noisy": "Нұрсұлтан Назарбаев сондaй-ақ oблыстың Қан құю орталығында бoлды.",
+      "clean": "Нұрсұлтан Назарбаев сондай-ақ облыстың Қан құю орталығында болды.",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "сондaй-ақ",
+          "suggestion": "сондай-ақ",
+          "source": "baseline"
+        },
+        {
+          "index": 3,
+          "original": "oблыстың",
+          "suggestion": "облыстың",
+          "source": "baseline"
+        },
+        {
+          "index": 7,
+          "original": "бoлды",
+          "suggestion": "болды",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "сондaй-ақ",
+          "right": "сондай-ақ",
+          "type": "homoglyph"
+        },
+        {
+          "index": 3,
+          "wrong": "oблыстың",
+          "right": "облыстың",
+          "type": "homoglyph"
+        },
+        {
+          "index": 7,
+          "wrong": "бoлды",
+          "right": "болды",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s077",
+      "noisy": "Сіз кітапхананы картадан көрсете аласыз бa?",
+      "clean": "Сіз кітапхананы картадан көрсете аласыз ба?",
+      "predicted": [
+        {
+          "index": 5,
+          "original": "бa",
+          "suggestion": "ба",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 5,
+          "wrong": "бa",
+          "right": "ба",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s078",
+      "noisy": "Бұл театрларды құруда aктер Сейед Әли Нәсірдің еңбегі зор.",
+      "clean": "Бұл театрларды құруда актер Сейед Әли Нәсірдің еңбегі зор.",
+      "predicted": [
+        {
+          "index": 3,
+          "original": "aктер",
+          "suggestion": "актер",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 3,
+          "wrong": "aктер",
+          "right": "актер",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s079",
+      "noisy": "Жылдың басында дагдарыска қaрсы бағдарлама бекітілді.",
+      "clean": "Жылдың басында дағдарысқа қарсы бағдарлама бекітілді.",
+      "predicted": [
+        {
+          "index": 2,
+          "original": "дагдарыска",
+          "suggestion": "дағдарысқа",
+          "source": "baseline"
+        },
+        {
+          "index": 3,
+          "original": "қaрсы",
+          "suggestion": "қарсы",
+          "source": "baseline"
+        }
+      ],
+      "gold": [
+        {
+          "index": 2,
+          "wrong": "дагдарыска",
+          "right": "дағдарысқа",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 3,
+          "wrong": "қaрсы",
+          "right": "қарсы",
+          "type": "homoglyph"
+        }
+      ]
+    }
+  ],
+  "split": "test",
+  "n_sentences": 30,
+  "run_at": "2026-12-20T16:02:07+00:00"
+}

@@ -1,0 +1,157 @@
+{
+  "system": "hybrid",
+  "metrics": {
+    "detection_precision": 1.0,
+    "detection_recall": 0.7143,
+    "detection_f1": 0.8333,
+    "correction_accuracy": 1.0,
+    "end_to_end_fix_rate": 0.7143,
+    "sentence_exact_match": 0.8,
+    "over_correction_rate": 0.0,
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "sentences": 5,
+    "recall_by_type": {
+      "homoglyph": 0.8,
+      "kazakh_letter": 0.5
+    },
+    "fix_rate_by_type": {
+      "homoglyph": 0.8,
+      "kazakh_letter": 0.5
+    }
+  },
+  "seconds": 418.42,
+  "llm": {
+    "model": "openrouter/free",
+    "calls": 4,
+    "cache_hits": 1,
+    "tool_calls": 0,
+    "prompt_tokens": 2249,
+    "completion_tokens": 34936,
+    "llm_seconds": 417.67,
+    "failed_sentences": 1,
+    "failures": [
+      "s053: LLM answer is not the expected JSON: ''"
+    ]
+  },
+  "examples": [
+    {
+      "id": "s050",
+      "noisy": "Менiңше oның көзін жою керeк.",
+      "clean": "Меніңше оның көзін жою керек.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Менiңше",
+          "suggestion": "Меніңше",
+          "source": "llm"
+        },
+        {
+          "index": 1,
+          "original": "oның",
+          "suggestion": "оның",
+          "source": "llm"
+        },
+        {
+          "index": 4,
+          "original": "керeк",
+          "suggestion": "керек",
+          "source": "llm"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Менiңше",
+          "right": "Меніңше",
+          "type": "kazakh_letter"
+        },
+        {
+          "index": 1,
+          "wrong": "oның",
+          "right": "оның",
+          "type": "homoglyph"
+        },
+        {
+          "index": 4,
+          "wrong": "керeк",
+          "right": "керек",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s051",
+      "noisy": "Соғыстaн кейін Иран үкіметі Батыс елдерімен тығыз байланыс орнатты.",
+      "clean": "Соғыстан кейін Иран үкіметі Батыс елдерімен тығыз байланыс орнатты.",
+      "predicted": [
+        {
+          "index": 0,
+          "original": "Соғыстaн",
+          "suggestion": "Соғыстан",
+          "source": "llm"
+        }
+      ],
+      "gold": [
+        {
+          "index": 0,
+          "wrong": "Соғыстaн",
+          "right": "Соғыстан",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s052",
+      "noisy": "Сол кезегінде Иран басшылары да (1993 ж. А. Хашеми Рaфсанджани, 1998 ж. М. Хатами) Қазақстанда болды.",
+      "clean": "Сол кезегінде Иран басшылары да (1993 ж. А. Хашеми Рафсанджани, 1998 ж. М. Хатами) Қазақстанда болды.",
+      "predicted": [
+        {
+          "index": 9,
+          "original": "Рaфсанджани",
+          "suggestion": "Рафсанджани",
+          "source": "llm"
+        }
+      ],
+      "gold": [
+        {
+          "index": 9,
+          "wrong": "Рaфсанджани",
+          "right": "Рафсанджани",
+          "type": "homoglyph"
+        }
+      ]
+    },
+    {
+      "id": "s053",
+      "noisy": "Есірткі бизнесі де Орталық Aзия аймағы үшін кауіп болып отыр.",
+      "clean": "Есірткі бизнесі де Орталық Азия аймағы үшін қауіп болып отыр.",
+      "predicted": [],
+      "gold": [
+        {
+          "index": 4,
+          "wrong": "Aзия",
+          "right": "Азия",
+          "type": "homoglyph"
+        },
+        {
+          "index": 7,
+          "wrong": "кауіп",
+          "right": "қауіп",
+          "type": "kazakh_letter"
+        }
+      ]
+    },
+    {
+      "id": "s054",
+      "noisy": "Басқа бір дүниеге кіргендей болады...",
+      "clean": "Басқа бір дүниеге кіргендей болады...",
+      "predicted": [],
+      "gold": []
+    }
+  ],
+  "split": "test",
+  "n_sentences": 5,
+  "run_at": "2026-12-20T17:55:57+00:00"
+}
