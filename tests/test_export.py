@@ -35,6 +35,35 @@ def test_mismatch_is_detected():
         apply_decisions("something else entirely", make_issues(), {make_issues()[0].id: Decision(ACCEPT)})
 
 
+def test_summarize_counts_each_decision_and_total():
+    issues = [
+        Issue(i, i, i + 1, "x", "y")
+        for i in range(4)
+    ]
+    decisions = {
+        issues[0].id: Decision(ACCEPT),
+        issues[1].id: Decision(REJECT),
+        issues[2].id: Decision(EDIT, "z"),
+    }
+
+    assert summarize(issues, decisions) == {
+        "accept": 1,
+        "reject": 1,
+        "edit": 1,
+        "pending": 1,
+        "total": 4,
+    }
+
+
+def test_empty_edit_keeps_original_text():
+    issues = make_issues()
+    issue = issues[0]
+    decision = Decision(EDIT, "")
+
+    assert decision.replacement(issue) is None
+    assert apply_decisions(TEXT, issues, {issue.id: decision}) == TEXT
+
+
 def test_json_and_csv_reports():
     issues = make_issues()
     decisions = {issues[0].id: Decision(ACCEPT)}
@@ -44,4 +73,3 @@ def test_json_and_csv_reports():
     assert report["summary"] == {"accept": 1, "reject": 0, "edit": 0, "pending": 1, "total": 2}
     rows = list(csv.DictReader(io.StringIO(to_csv(issues, decisions))))
     assert [r["final"] for r in rows] == ["Біздің", "кол"]
-    assert summarize(issues, decisions)["total"] == 2
