@@ -51,3 +51,14 @@ Examples from `eval/results/test_baseline.json` (test split) where the rule-base
 
 **What I learned:** A simple rule (Latin look-alike → Cyrillic) is very reliable, but rules cannot understand meaning. "басын" and "басың" are both real words, so only context can decide.
 **What I would improve:** Use a bigger Kazakh word list, so the detector can suggest more correct forms.
+## LLM and evaluation (Balnur, Member B)
+
+**Results:** on the first 5 test sentences (`--limit 5`, model `openrouter/free`, tools off) baseline got F1 1.000, hybrid 0.833 and LLM alone 0.727. Precision was 1.000 for all three, so the LLM never suggested a wrong fix; it just missed some errors (recall 0.571).
+
+**Why hybrid beats LLM alone:** `merge()` keeps baseline findings with confidence ≥ 0.9 (Latin look-alikes, digits) when the LLM says nothing, so hybrid gets those for free.
+
+**Limitations:** the free OpenRouter tier allows only 50 requests a day, so we could not run all 150 sentences. `openrouter/free` can pick a different model each time, so numbers may change between runs. The free model was slow (several minutes for 5 sentences), and one run was lost because the terminal was closed before it finished.
+
+**What I learned:** an LLM is not automatically better than simple rules. On these sentences the rules were already perfect, and the LLM was careful (no wrong fixes) but missed errors. Validating the model's JSON answer and limiting word-length changes was important, otherwise the model could rewrite the text.
+
+**What I would improve:** run the full 150-sentence test with one fixed model (not `openrouter/free`) so the numbers are stable, and compare tools on vs off. I would also save the LLM results after each sentence, so a closed terminal does not lose the whole run.
